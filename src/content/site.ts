@@ -175,18 +175,18 @@ export type Project = {
 
 export const projects: readonly Project[] = [
   {
-    name: "Piltox AI",
-    url: "https://piltox.com",
-    urlLabel: "piltox.com",
-    period: "2026",
+    name: "Accolade",
+    url: "https://app.accolade.works",
+    urlLabel: "app.accolade.works",
+    period: "Since 2026",
     problem:
-      "Founders burn months and a lot of money building something before they find out whether anyone wants it. Piltox turns that first step into a guided session. You come out of it with a blueprint, UI mockups and a working HTML prototype.",
+      "Agencies casting a commercial go through rep rosters and showreels by hand to find a director who fits. Accolade turns that into a structured brief, a scored match list, a conversation that only opens once an NDA is signed, and an award, with the whole trail recorded.",
     status: "Live",
     hardPart: {
-      title: "Making a conversation produce something you can build from",
-      body: "A spoken consultation wanders. The output cannot. Every session has to come out the other end as the same set of artifacts: a blueprint, UI mockups, a prototype that opens in a browser. So the work is holding a fixed structure over a conversation that has none, and then billing credits accurately against model calls whose cost is not known until after they finish.",
+      title: "A ranking an agency is willing to question",
+      body: "Nobody acts on a list they cannot interrogate, so every match carries its score broken down by dimension: genre, location, language, whether the director shoots their own work. Hard requirements filter before anything is scored and preferences only move the rank. The budget for the production and the fee for the director are matched separately, because they are different numbers and treating them as one produces confident nonsense.",
     },
-    stack: ["Next.js", "Supabase", "Claude API", "ElevenLabs", "TypeScript"],
+    stack: ["Next.js", "NestJS", "Gemini", "PostgreSQL", "Socket.IO", "Stripe"],
   },
   {
     name: "BetsFunder",
@@ -217,18 +217,18 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    name: "Accolade",
-    url: "https://app.accolade.works",
-    urlLabel: "app.accolade.works",
-    period: "Since 2026",
+    name: "Piltox AI",
+    url: "https://piltox.com",
+    urlLabel: "piltox.com",
+    period: "2026",
     problem:
-      "Agencies casting a commercial go through rep rosters and showreels by hand to find a director who fits. Accolade turns that into a structured brief, a scored match list, a conversation that only opens once an NDA is signed, and an award, with the whole trail recorded.",
+      "Founders burn months and a lot of money building something before they find out whether anyone wants it. Piltox turns that first step into a guided session. You come out of it with a blueprint, UI mockups and a working HTML prototype.",
     status: "Live",
     hardPart: {
-      title: "A ranking an agency is willing to question",
-      body: "Nobody acts on a list they cannot interrogate, so every match carries its score broken down by dimension: genre, location, language, whether the director shoots their own work. Hard requirements filter before anything is scored and preferences only move the rank. The budget for the production and the fee for the director are matched separately, because they are different numbers and treating them as one produces confident nonsense.",
+      title: "Making a conversation produce something you can build from",
+      body: "A spoken consultation wanders. The output cannot. Every session has to come out the other end as the same set of artifacts: a blueprint, UI mockups, a prototype that opens in a browser. So the work is holding a fixed structure over a conversation that has none, and then billing credits accurately against model calls whose cost is not known until after they finish.",
     },
-    stack: ["Next.js", "NestJS", "Gemini", "PostgreSQL", "Socket.IO", "Stripe"],
+    stack: ["Next.js", "Supabase", "Claude API", "ElevenLabs", "TypeScript"],
   },
 ] as const;
 
