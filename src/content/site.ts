@@ -194,13 +194,27 @@ export const projects: readonly Project[] = [
     urlLabel: "betsfunder.com",
     period: "Since 2026",
     problem:
-      "Odds that never stop moving. Challenge rules that decide whether someone keeps their funded account. Checkout, referrals, all of it. And every bit has to stay readable to someone making a call in a few seconds.",
+      "You buy a simulated account and bet real sports odds with it. Reach the profit target without breaching a loss limit and you get funded for real money. The revenue is the challenge fee rather than the betting, so the whole product rests on running that evaluation fairly and showing its working.",
     status: "Live",
     hardPart: {
-      title: "Numbers that change while you are reading them",
-      body: "Odds move constantly and money rides on them, so a stale price on screen is not a cosmetic bug. Whatever a user acts on has to be what gets recorded. On top of that the challenge rules, the ones that decide whether somebody keeps a funded account, have to reach the same verdict every time while the data behind them never stops arriving.",
+      title: "Rules that decide whether someone keeps their money",
+      body: "The daily loss limit measures from the day's high-water mark, not the opening balance, and resets at midnight UTC. The overall limit is a share of the round's high-water mark, so it tightens as the account grows. Hitting a limit exactly is a breach, not a near miss. Each of those has to reach the same verdict every time on odds that never stop arriving, and when one breaks the screen has to name which rule it was and when.",
     },
-    stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Tailwind CSS"],
+    /*
+      Only the first three chips render. "Next.js, TypeScript, NestJS" was the
+      first three here and on Accolade, so both cards read identically and
+      neither said anything about its own product. Ordered now the way Piltox
+      already was, with the integration that makes the product what it is in
+      third place.
+    */
+    stack: [
+      "Next.js",
+      "NestJS",
+      "NOWPayments",
+      "PostgreSQL",
+      "Yoti",
+      "TypeScript",
+    ],
   },
   {
     name: "Accolade",
@@ -208,13 +222,13 @@ export const projects: readonly Project[] = [
     urlLabel: "app.accolade.works",
     period: "Since 2026",
     problem:
-      "An agency briefing a shoot has to dig through hundreds of portfolios to find the two or three who fit. Accolade reads the brief and does that part for them.",
+      "Agencies casting a commercial go through rep rosters and showreels by hand to find a director who fits. Accolade turns that into a structured brief, a scored match list, a conversation that only opens once an NDA is signed, and an award, with the whole trail recorded.",
     status: "Live",
     hardPart: {
-      title: "Turning a paragraph of brief into a shortlist",
-      body: "An agency writes its brief in prose. The product has to answer it with people. That means pulling structure out of free text, matching it against creative profiles that describe their own work in wildly different language, and coming back with a list short enough that an agency will trust it instead of scrolling past it.",
+      title: "A ranking an agency is willing to question",
+      body: "Nobody acts on a list they cannot interrogate, so every match carries its score broken down by dimension: genre, location, language, whether the director shoots their own work. Hard requirements filter before anything is scored and preferences only move the rank. The budget for the production and the fee for the director are matched separately, because they are different numbers and treating them as one produces confident nonsense.",
     },
-    stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL"],
+    stack: ["Next.js", "NestJS", "Gemini", "PostgreSQL", "Socket.IO", "Stripe"],
   },
 ] as const;
 
