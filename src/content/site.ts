@@ -53,7 +53,7 @@ export const site = {
   email: "solution.providers.dev@gmail.com",
   location: "IN",
   locationLine:
-    "Chandigarh, India. I work with teams across Europe and the US.",
+    "Chandigarh, India. I work with teams across India, Europe and the US.",
   timezone: "IST (UTC+5:30)",
 } as const;
 
