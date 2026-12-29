@@ -299,7 +299,19 @@ export const about = {
   paragraphs: [
     "I've been building software for six years. Most of that time I've been the one who owns the product rather than the one picking tickets off a board, which also means that when something breaks at 11pm it's my problem.",
     "I shipped three products in 2026 and built each one myself. All three are still live and I still look after them.",
-    "The stuff I care about is mostly invisible when it works. Pages that load on a bad connection. Forms that don't throw away what you typed. Error messages that say something useful instead of 'something went wrong'. Nobody notices any of it until it's missing.",
+    /*
+      The fourth item is the one worth keeping. It comes from a real standing
+      rule on the betting platform, where the recurring bug was a screen that
+      rendered convincingly instead of erroring: a default value standing in
+      for a field that never loaded, which is worse than an error because the
+      user acts on it. Said plainly here because it is a claim about how the
+      work is done, not about any one product.
+
+      The three before it stay as they are. The first is the only place the
+      site claims anything about performance, which is why the Stack section
+      below can leave "Performance" off its chip list.
+    */
+    "The stuff I care about is mostly invisible when it works. Pages that load on a bad connection. Forms that don't throw away what you typed. Error messages that say something useful instead of 'something went wrong'. Screens that admit when they don't know something, rather than filling the gap with a confident default. Nobody notices any of it until it's missing.",
     "I'll tell you if I think a plan is wrong. And I'd rather cut scope than hand you something half-finished on the date we agreed.",
   ],
   stack: {
