@@ -222,13 +222,27 @@ export const projects: readonly Project[] = [
     urlLabel: "piltox.com",
     period: "2026",
     problem:
-      "Founders burn months and a lot of money building something before they find out whether anyone wants it. Piltox turns that first step into a guided session. You come out of it with a blueprint, UI mockups and a working HTML prototype.",
+      "Founders burn months and a lot of money building something before they find out whether anyone wants it. You describe the idea out loud, Piltox interrogates it rather than summarising it, and you leave with a blueprint, UI concepts and a prototype that opens in a browser. Four AI services do that between them, metered by credits.",
     status: "Live",
     hardPart: {
-      title: "Making a conversation produce something you can build from",
-      body: "A spoken consultation wanders. The output cannot. Every session has to come out the other end as the same set of artifacts: a blueprint, UI mockups, a prototype that opens in a browser. So the work is holding a fixed structure over a conversation that has none, and then billing credits accurately against model calls whose cost is not known until after they finish.",
+      title: "Changing the database under a live product",
+      body: "Moving off Supabase onto self-hosted Postgres meant 210 call sites written against one query interface. Rewriting them all was the obvious plan and the wrong one, so instead there is a shim that speaks the same interface over node-postgres and let the data layer be swapped underneath. The cutover ran on a second port behind nginx with the old stack still up, so rollback was a config switch rather than a restore. No downtime, nothing lost.",
     },
-    stack: ["Next.js", "Supabase", "Claude API", "ElevenLabs", "TypeScript"],
+    /*
+      Not Supabase. The platform was migrated off it onto self-hosted Postgres
+      behind Drizzle, which is the hard part this card now describes; leaving
+      the chip up advertised a database the product no longer runs on.
+    */
+    stack: [
+      "Next.js",
+      "PostgreSQL",
+      "Claude API",
+      "Drizzle",
+      "ElevenLabs",
+      "Gemini",
+      "Razorpay",
+      "Better Auth",
+    ],
   },
 ] as const;
 
