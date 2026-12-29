@@ -20,10 +20,20 @@ export function Manifesto() {
       <div className="px-5 py-20 sm:px-8 sm:py-24 lg:px-16 lg:py-24">
         <p className="t-label mb-10">{"// Manifesto"}</p>
 
+        {/*
+          The band is the three slabs and nothing else. A paragraph used to sit
+          beside them explaining the same idea in sentences; it was cut because
+          the slabs already say it in three words a line, and anything added
+          here competes with them rather than supporting them. The space to
+          their right is meant to be empty.
+        */}
         <Reveal>
           <p
             className="t-display"
-            style={{ fontSize: "clamp(2.25rem, 7.3vw, 8.75rem)", lineHeight: "1" }}
+            style={{
+              fontSize: "clamp(2.25rem, 7.3vw, 8.75rem)",
+              lineHeight: "1",
+            }}
           >
             {LINES.map((line) => (
               <span key={line.mark} className="block">
@@ -37,13 +47,6 @@ export function Manifesto() {
             ))}
           </p>
         </Reveal>
-
-        <p className="t-body mt-12 max-w-[56ch]">
-          One person instead of a handover chain: the interface, the API, the
-          database, the login and the billing, in a single pair of hands.
-          Nothing gets lost between people, because there is nobody to hand it
-          to.
-        </p>
       </div>
     </section>
   );
