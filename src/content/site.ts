@@ -64,9 +64,9 @@ export const site = {
  *   it is what someone reads while deciding whether to click.
  */
 export const seo = {
-  title: "Sahil Rana · Freelance Software Developer",
+  title: "Sahil Rana · Software Developer",
   description:
-    "Freelance software developer, six years in. I build complete web products start to finish, from the interface down to the database. React, Next.js, TypeScript, NestJS, Postgres.",
+    "Software developer, six years in. I build complete web products start to finish, from the interface down to the database. React, Next.js, TypeScript, NestJS, Postgres.",
   /** Google ignores this tag. Kept because other tools read it; harmless. */
   keywords: [
     "freelance software developer",
