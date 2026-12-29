@@ -29,6 +29,15 @@ export function Footer() {
   return (
     <footer className="border-ink border-t">
       <div className="px-5 py-10 sm:px-8 sm:py-12 lg:px-16">
+        {/*
+            The links carry -my-1.5 py-1.5: the padding adds 12px to the tap
+            area and the negative margin takes the same 12px back out of the
+            layout, so the footer looks identical and the target grows. As
+            plain text they were 17px tall, under the 24px WCAG 2.5.8 AA
+            minimum and well under the 44px Apple and Google both ask for,
+            and sat only 12px apart. Everything else on the page was already
+            48px or more.
+          */}
         <div className="t-label flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <span>
             © {year} {site.name}
@@ -40,7 +49,7 @@ export function Footer() {
           */}
           <a
             href="#main"
-            className="hover:text-ink inline-flex items-center gap-1.5 transition-colors"
+            className="hover:text-ink -my-1.5 inline-flex items-center gap-1.5 py-1.5 transition-colors"
           >
             {footer.backToTop}
             <span aria-hidden="true">&uarr;</span>
@@ -49,7 +58,7 @@ export function Footer() {
             href={footer.source.href}
             target="_blank"
             rel="noreferrer noopener"
-            className="hover:text-ink transition-colors"
+            className="hover:text-ink -my-1.5 inline-block py-1.5 transition-colors"
           >
             {footer.source.label}
           </a>

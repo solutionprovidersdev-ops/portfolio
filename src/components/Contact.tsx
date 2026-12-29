@@ -21,7 +21,7 @@ export function Contact() {
                 <dd>
                   <a
                     href={`mailto:${site.email}`}
-                    className="decoration-accent-deep hover:text-accent-deep text-[0.9375rem] break-all underline underline-offset-4 transition-colors"
+                    className="decoration-accent-deep hover:text-accent-deep -my-1 inline-block py-1 text-[0.9375rem] break-all underline underline-offset-4 transition-colors"
                   >
                     {site.email}
                   </a>
