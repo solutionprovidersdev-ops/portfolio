@@ -49,7 +49,7 @@ export function Footer() {
           */}
           <a
             href="#main"
-            className="hover:text-ink -my-1.5 inline-flex items-center gap-1.5 py-1.5 transition-colors"
+            className="hover:text-ink -my-3 inline-flex min-h-11 items-center gap-1.5 py-3 transition-colors sm:-my-1.5 sm:min-h-0 sm:py-1.5"
           >
             {footer.backToTop}
             <span aria-hidden="true">&uarr;</span>
@@ -58,7 +58,7 @@ export function Footer() {
             href={footer.source.href}
             target="_blank"
             rel="noreferrer noopener"
-            className="hover:text-ink -my-1.5 inline-block py-1.5 transition-colors"
+            className="hover:text-ink -my-3 inline-flex min-h-11 items-center py-3 transition-colors sm:-my-1.5 sm:min-h-0 sm:py-1.5"
           >
             {footer.source.label}
           </a>

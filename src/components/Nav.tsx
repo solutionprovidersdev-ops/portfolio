@@ -67,7 +67,7 @@ export function Nav() {
       }`}
     >
       <div className="flex h-20 items-center justify-between gap-6 px-5 sm:px-8 lg:px-16">
-        <a href="#top" className="flex items-baseline">
+        <a href="#top" className="-my-3 flex items-baseline py-3">
           <span className="font-display text-xl leading-none font-bold tracking-tight uppercase sm:text-[1.625rem]">
             {site.name.split(" ")[1] ?? site.name}
           </span>
@@ -97,15 +97,33 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="#contact" className="pill pill-solid hidden sm:inline-flex">
-            Say hello
-            <Arrow />
-          </a>
+          {/*
+            The wrapper is what carries the breakpoint, not the link.
+
+            `.pill` sets display: inline-flex and lives outside any cascade
+            layer, while Tailwind's `hidden` is inside the utilities layer
+            that `@import "tailwindcss"` sets up. Unlayered rules beat layered
+            ones whatever the source order, so `hidden sm:inline-flex` on a
+            `.pill` is silently dead: this button rendered on every phone
+            alongside the hamburger, giving the header two CTAs and a wordmark
+            in 390px. A plain span has no such rule, so the utility applies.
+
+            `.pill` is the only component class in globals.css that sets
+            display, so this is the only place the clash can happen today.
+          */}
+          <span className="hidden sm:inline-flex">
+            <a href="#contact" className="pill pill-solid">
+              Say hello
+              <Arrow />
+            </a>
+          </span>
           <MobileMenu
-            links={[
-              ...LINKS.map((l) => ({ label: l.label, href: `#${l.id}` })),
-              { label: "Say hello", href: "#contact" },
-            ]}
+            /*
+              Sections only. The panel closes with its own CTA to #contact, so
+              passing a "Say hello" link here put two entries to the same
+              place one above the other in a 390px menu.
+            */
+            links={LINKS.map((l) => ({ label: l.label, href: `#${l.id}` }))}
           />
         </div>
       </div>

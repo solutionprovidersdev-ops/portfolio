@@ -63,7 +63,7 @@ export function Work() {
 
               <h3 className="t-h3 mb-4">{project.name}</h3>
 
-              <p className="mb-5 text-[0.8125rem] leading-relaxed">
+              <p className="mb-5 text-[0.9375rem] leading-relaxed sm:text-[0.8125rem]">
                 {project.problem}
               </p>
 
@@ -77,14 +77,14 @@ export function Work() {
               <p className="t-label !text-ink/60 mb-1.5">
                 {project.hardPart.title}
               </p>
-              <p className="mb-6 text-[0.75rem] leading-relaxed opacity-85">
+              <p className="mb-6 text-[0.875rem] leading-relaxed opacity-85 sm:text-[0.75rem]">
                 {project.hardPart.body}
               </p>
 
               <hr className="border-ink/30 mt-auto border-t border-dashed" />
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-[0.625rem] font-medium tracking-[0.1em] uppercase">
+                <p className="text-[0.6875rem] font-medium tracking-[0.1em] uppercase sm:text-[0.625rem]">
                   {project.stack.slice(0, 3).join(" · ")}
                 </p>
                 {project.url ? (
@@ -92,7 +92,7 @@ export function Work() {
                     href={project.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="border-ink hover:bg-ink hover:text-paper inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.625rem] font-medium tracking-[0.1em] uppercase transition-colors"
+                    className="border-ink hover:bg-ink hover:text-paper inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-1 text-[0.6875rem] font-medium tracking-[0.1em] uppercase transition-colors sm:min-h-0 sm:px-3 sm:text-[0.625rem]"
                   >
                     <span className="dot-live" aria-hidden="true" />
                     {project.urlLabel ?? "Live"}
@@ -110,10 +110,10 @@ export function Work() {
             <ul className="space-y-5">
               {alsoBuilt.map((item) => (
                 <li key={item.title}>
-                  <h3 className="mb-1 text-[0.8125rem] font-medium">
+                  <h3 className="mb-1 text-[0.9375rem] font-medium sm:text-[0.8125rem]">
                     {item.title}
                   </h3>
-                  <p className="text-ink-2 text-[0.75rem] leading-relaxed">
+                  <p className="text-ink-2 text-[0.875rem] leading-relaxed sm:text-[0.75rem]">
                     {item.body}
                   </p>
                 </li>

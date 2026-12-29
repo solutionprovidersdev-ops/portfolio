@@ -55,7 +55,7 @@ export function MobileMenu({ links }: { links: readonly Link[] }) {
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Close menu" : "Open menu"}
-        className="text-ink -mr-2 inline-flex size-9 items-center justify-center"
+        className="text-ink -mr-2.5 inline-flex size-11 items-center justify-center"
       >
         <span aria-hidden="true" className="relative block h-3 w-5">
           <span
@@ -93,12 +93,20 @@ export function MobileMenu({ links }: { links: readonly Link[] }) {
           ))}
         </ul>
         <div className="px-6 pt-1 pb-6">
+          {/*
+            "Say hello" is what the header button, the contact heading and the
+            hero CTA all say; this was a third phrasing for the same action.
+            Styled as the site's primary button rather than a dark rectangle,
+            so the one CTA a phone user can see looks like the CTA everywhere
+            else. Full width here because it is the end of a menu, not a pill
+            sitting in a row.
+          */}
           <a
             href="#contact"
             onClick={() => setOpen(false)}
-            className="bg-ink text-paper block px-4 py-3 text-center text-sm font-medium"
+            className="border-ink bg-accent text-ink flex min-h-12 items-center justify-center rounded-full border-2 px-4 text-center text-[0.8125rem] font-bold tracking-[0.06em] uppercase"
           >
-            Get in touch
+            Say hello
           </a>
         </div>
       </div>

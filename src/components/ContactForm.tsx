@@ -5,15 +5,29 @@ import { submitContact } from "@/app/actions";
 import { initialContactState } from "@/lib/contact-types";
 import { Arrow } from "./Arrow";
 
+/*
+   text-base (16px) on phones, 15px from sm up.
+
+   Not a style choice: Safari on iOS zooms the page in when a field smaller
+   than 16px takes focus, and it does not zoom back out on blur. Tapping
+   "Name" left the visitor on a magnified, sideways-shifted page for the rest
+   of the form. 16px is the threshold that stops it. The breakpoint is lg, not sm,
+   because an iPad in portrait is 768px wide and Safari zooms there too;
+   only from 1024px up, where there is no iOS Safari, does the 15 return.
+*/
 const fieldBase =
-  "w-full rounded-xl border-2 bg-paper px-4 py-3 text-[0.9375rem] text-ink " +
+  "w-full rounded-xl border-2 bg-paper px-4 py-3 text-base text-ink lg:text-[0.9375rem] " +
   "placeholder:text-ink-3 transition-colors duration-200 " +
   "focus:border-accent-deep focus:outline-none";
 
 function FieldError({ id, children }: { id: string; children?: string }) {
   if (!children) return null;
   return (
-    <p id={id} role="alert" className="text-danger mt-2 block text-[0.8125rem] leading-snug font-medium">
+    <p
+      id={id}
+      role="alert"
+      className="text-danger mt-2 block text-[0.8125rem] leading-snug font-medium"
+    >
       {children}
     </p>
   );
@@ -127,9 +141,7 @@ export function ContactForm() {
             }
             className={`${fieldBase} ${errorFor("email") ? "border-danger" : "border-ink"}`}
           />
-          <FieldError id={`${ids.email}-error`}>
-            {errorFor("email")}
-          </FieldError>
+          <FieldError id={`${ids.email}-error`}>{errorFor("email")}</FieldError>
         </div>
       </div>
 
@@ -148,7 +160,7 @@ export function ContactForm() {
              inside the field as a gap. */
           placeholder="A marketplace for studio rentals. Listings, accounts and payments. Launching in spring."
           aria-invalid={Boolean(errorFor("message"))}
-            onInput={clearOnType("message")}
+          onInput={clearOnType("message")}
           aria-describedby={
             errorFor("message") ? `${ids.message}-error` : undefined
           }
@@ -170,7 +182,10 @@ export function ContactForm() {
         </button>
 
         {state.status === "error" && state.message && (
-          <p role="alert" className="text-danger text-[0.8125rem] leading-snug font-medium">
+          <p
+            role="alert"
+            className="text-danger text-[0.8125rem] leading-snug font-medium"
+          >
             {state.message}
           </p>
         )}

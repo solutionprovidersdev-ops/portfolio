@@ -104,7 +104,16 @@ body {
   text-transform: uppercase;
   line-height: 0.84;
   letter-spacing: -0.02em;
-  font-size: clamp(3.25rem, 13vw, 15rem);
+  /*
+     The floor, not the vw term, is what every phone actually gets: at 390px
+     wide 13vw is 51px, under the old 3.25rem floor, and the vw term does not
+     overtake the floor until about 520px. So the old scale handed every
+     phone its desktop minimum, and the name -- the one piece of this design
+     that works by being enormous -- arrived at 52px, half the width of the
+     screen. 4.5rem is sized to the longest line ("SAHIL") at 360px, the
+     narrowest phone worth supporting, with the 20px page gutter kept.
+  */
+  font-size: clamp(4.5rem, 13vw, 15rem);
 }
 .t-h2 {
   font-family: var(--font-display), ui-sans-serif, sans-serif;
@@ -112,7 +121,8 @@ body {
   text-transform: uppercase;
   line-height: 0.88;
   letter-spacing: -0.018em;
-  font-size: clamp(2.25rem, 6.5vw, 5.25rem);
+  /* Same floor problem: 6.5vw is 25px on a phone, so the floor governs. */
+  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
 }
 .t-h3 {
   font-family: var(--font-display), ui-sans-serif, sans-serif;
@@ -130,9 +140,22 @@ body {
   color: var(--ink-3);
 }
 .t-body {
-  font-size: 0.875rem;
+  /*
+     15px on a phone, 14px from the small breakpoint up. Bigger on the small
+     screen looks backwards written down, and is right: on a phone this is
+     the only column on the page and it is read at arm's length, where 14px
+     sits under both the iOS and Android guidance for body text. On a desktop
+     it is one column among several in a dense layout, read closer, and 14px
+     is deliberate there.
+  */
+  font-size: 0.9375rem;
   line-height: 1.75;
   color: var(--ink-2);
+}
+@media (min-width: 640px) {
+  .t-body {
+    font-size: 0.875rem;
+  }
 }
 
 /* ── Dashed rules ─────────────────────────────────────────────────────────── */
