@@ -119,6 +119,22 @@ export function Work() {
                 </li>
               ))}
             </ul>
+
+            {/*
+              The three cards before this one each end in a live dot and a
+              domain you can open. This one had nothing, so a reader who had
+              just clicked through to two working products arrived at three
+              claims with no way to check any of them, and the card went quiet
+              about why. A stated reason reads better than a gap.
+
+              It also gives this card the one piece of structure it shares with
+              the others: the same dashed rule pushed to the bottom.
+            */}
+            <hr className="border-ink/30 mt-auto border-t border-dashed" />
+            <p className="text-ink-2 mt-4 text-[0.6875rem] leading-relaxed">
+              Earlier work. None of it is public, so there is nothing here to
+              click.
+            </p>
           </div>
         </Reveal>
       </div>
