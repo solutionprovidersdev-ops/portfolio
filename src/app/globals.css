@@ -164,14 +164,26 @@ body {
   theme's cream text onto a lime card: 1.35:1, i.e. invisible.
 */
 .on-tint,
-.row-flood:hover,
-.tag:hover,
 .nav-link[aria-current] {
   --ink: #14160d;
   --ink-2: #4e5243;
   --ink-3: #5a5e50;
   --rule: #14160d;
   color: var(--ink);
+}
+/*
+  Same pin for the hover-painted surfaces, but only where hover is real. On a
+  touch screen these selectors would latch on tap and stay lit.
+*/
+@media (hover: hover) and (pointer: fine) {
+  .row-flood:hover,
+  .tag:hover {
+    --ink: #14160d;
+    --ink-2: #4e5243;
+    --ink-3: #5a5e50;
+    --rule: #14160d;
+    color: var(--ink);
+  }
 }
 
 /* ── Pills ────────────────────────────────────────────────────────────────── */
@@ -193,27 +205,47 @@ body {
     background-color 180ms ease,
     color 180ms ease;
 }
-.pill:hover,
 .pill:focus-visible {
   transform: translate(-4px, -4px);
   box-shadow: 4px 4px 0 var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+}
+/*
+  Touch gets a press instead. Without this, guarding hover away would leave a
+  tap with no feedback at all, which is worse than the bug being fixed.
+  :active releases with the finger, so it cannot latch.
+*/
+.pill:active {
+  transform: translate(-1px, -1px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 /* The arrow runs ahead of the button it sits in. */
 .pill .arr {
   display: inline-block;
   transition: transform 180ms ease;
 }
-.pill:hover .arr,
 .pill:focus-visible .arr {
   transform: translateX(4px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover .arr {
+    transform: translateX(4px);
+  }
 }
 .pill-solid {
   background: var(--accent);
   color: #14160d;
   border-color: var(--ink);
 }
-.pill-ghost:hover {
-  background: var(--paper-2);
+@media (hover: hover) and (pointer: fine) {
+  .pill-ghost:hover {
+    background: var(--paper-2);
+  }
 }
 
 .tag {
@@ -232,16 +264,20 @@ body {
     background-color 200ms ease,
     transform 200ms ease;
 }
-.tag:hover {
-  background: var(--tint-2);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .tag:hover {
+    background: var(--tint-2);
+    transform: translateY(-2px);
+  }
 }
 
 .row-flood {
   transition: background-color 250ms ease;
 }
-.row-flood:hover {
-  background: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .row-flood:hover {
+    background: var(--accent);
+  }
 }
 /* The index numeral is faint until its row is hovered, then it resolves and
    kicks over. Both properties are on the numeral itself so the row only has
@@ -251,9 +287,11 @@ body {
     color 250ms ease,
     transform 250ms ease;
 }
-.row-flood:hover .row-num {
-  color: var(--ink);
-  transform: rotate(-6deg) scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .row-flood:hover .row-num {
+    color: var(--ink);
+    transform: rotate(-6deg) scale(1.06);
+  }
 }
 
 /* ── Work cards lift as a block. */
@@ -262,9 +300,11 @@ body {
     transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 260ms ease;
 }
-.proj-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 0 -2px var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .proj-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 0 -2px var(--ink);
+  }
 }
 
 /* ── Nav links underline rather than change colour: the palette has no
@@ -274,9 +314,11 @@ body {
     opacity 200ms ease,
     background-color 200ms ease;
 }
-.nav-link:not([aria-current]):hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:not([aria-current]):hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 /* ── The asterisk between ticker phrases turns continuously. */
@@ -324,8 +366,10 @@ body {
 .faq-row:not([open]) > *:not(summary) {
   display: none;
 }
-.faq-row:hover {
-  background: var(--paper-2);
+@media (hover: hover) and (pointer: fine) {
+  .faq-row:hover {
+    background: var(--paper-2);
+  }
 }
 
 /* ── Scroll reveal: desaturate, then resolve ──────────────────────────────── */
@@ -361,8 +405,15 @@ body {
   width: max-content;
   animation: marquee 30s linear infinite;
 }
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
+/*
+  Pause-on-hover is a pointer affordance. On a touch screen the hover state
+  latches on tap and never clears, so a single tap stopped the ticker for the
+  rest of the visit.
+*/
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
 }
 @keyframes marquee {
   to {
