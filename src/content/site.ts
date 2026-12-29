@@ -119,8 +119,17 @@ export const hero = {
    * on-page SEO weight. Names what you build and who for.
    */
   headline: "I build complete web products, start to finish.",
+  /*
+    The first sentence anyone reads, so it has to be the easiest one on the
+    page. It used to run two lists back to back -- five technologies, then
+    "the interface, the API, the database, the login and the payments" --
+    which is ten comma-separated items in a single sentence, and the second
+    list is jargon to whoever is paying. The layers are now one plain image,
+    and the technology names are down to two, because section 02 lists all 36
+    of them for anyone who scrolls.
+  */
   subline:
-    "Six years building software people actually use. I work in React, Next.js, TypeScript, NestJS and Postgres, across the interface, the API, the database, the login and the payments. Lately a lot of AI work too.",
+    "Six years building software people actually use. Tell me what it needs to do, and I'll hand you back something live: the screens people see and the systems underneath. Mostly React and Next.js, with a lot of AI work lately.",
   primaryCta: { label: "Start a project", href: "#contact" },
   secondaryCta: { label: "See selected work", href: "#work" },
 } as const;
