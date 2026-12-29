@@ -1,0 +1,92 @@
+import { alsoBuilt, projects } from "@/content/site";
+import { Reveal } from "./Reveal";
+import { SectionHead } from "./SectionHead";
+
+/**
+ * Selected work, as a sideways rail of solid colour blocks.
+ *
+ * Each project gets its own tint so the cards stay distinguishable while
+ * scrolling; the fourth is the dark card, which both closes the rail and
+ * carries the smaller builds without pretending they are headline projects.
+ *
+ * The rail is a plain overflow-x container with scroll snapping, so it works
+ * with a trackpad, a touch swipe, shift+wheel, and the keyboard — no drag
+ * handler, no library, and no custom scrollbar to get wrong.
+ */
+const TINTS = ["var(--accent)", "var(--tint-2)", "var(--tint-3)"] as const;
+
+export function Work() {
+  return (
+    <section id="work" className="py-20 sm:py-28">
+      <div className="px-5 sm:px-8 lg:px-16">
+        <SectionHead index="02" title="Selected work" meta="// Scroll sideways &rarr;" />
+      </div>
+
+      <div className="rail rail-inset mt-10 pb-4">
+        {projects.map((project, i) => (
+          <Reveal
+            key={project.name}
+            delay={i * 70}
+            className="w-[min(86vw,30rem)]"
+          >
+            <article
+              className="proj-card on-tint border-ink text-ink flex h-full flex-col rounded-2xl border p-6 sm:p-7"
+              style={{ background: TINTS[i % TINTS.length] }}
+            >
+              <p className="t-label !text-ink/60 mb-5">
+                №{String(i + 1).padStart(2, "0")} &mdash; {project.period}
+              </p>
+
+              <h3 className="t-h3 mb-4">{project.name}</h3>
+
+              <p className="mb-5 text-[0.8125rem] leading-relaxed">
+                {project.problem}
+              </p>
+
+              <p className="t-label !text-ink/60 mb-1.5">The hard part</p>
+              <p className="mb-6 text-[0.75rem] leading-relaxed opacity-85">
+                {project.hardPart.body}
+              </p>
+
+              <hr className="border-ink/30 mt-auto border-t border-dashed" />
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-[0.625rem] font-medium tracking-[0.1em] uppercase">
+                  {project.stack.slice(0, 3).join(" · ")}
+                </p>
+                {project.url ? (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="border-ink hover:bg-ink hover:text-paper inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.625rem] font-medium tracking-[0.1em] uppercase transition-colors"
+                  >
+                    <span className="dot-live" aria-hidden="true" />
+                    {project.urlLabel ?? "Live"}
+                  </a>
+                ) : null}
+              </div>
+            </article>
+          </Reveal>
+        ))}
+
+        {/* Closes the rail: same shape, inverted, for the smaller builds. */}
+        <Reveal delay={projects.length * 70} className="w-[min(86vw,26rem)]">
+          <div className="proj-card band-invert flex h-full flex-col rounded-2xl border border-[var(--ink)] p-6 sm:p-7">
+            <p className="t-label mb-5">Also built</p>
+            <ul className="space-y-5">
+              {alsoBuilt.map((item) => (
+                <li key={item.title}>
+                  <h3 className="mb-1 text-[0.8125rem] font-medium">{item.title}</h3>
+                  <p className="text-ink-2 text-[0.75rem] leading-relaxed">
+                    {item.body}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

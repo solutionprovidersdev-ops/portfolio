@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ───────────────────────────────────────────────────────────────────────────
+   THREE COLOURS. Cream ground, near-black ink, acid lime accent.
+
+     60%  --paper   cream, the surface almost everything sits on
+     30%  --ink     near-black, all type and every border
+     10%  --accent  acid lime, for exactly three jobs: the primary button,
+                    the active nav pill, and the highlight blocks
+
+   --tint-2 and --tint-3 are NOT extra accents. They are per-project card
+   backgrounds in Selected Work and appear nowhere else: each project gets a
+   colour so the cards are distinguishable while scrolling sideways. If you
+   find yourself reaching for one outside that section, the answer is --accent.
+
+   The dark band (--ink as a surface) is used once, for the manifesto. Using it
+   more would turn a two-value page into a striped one and the contrast would
+   stop meaning anything.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f6e6d9;
+  --paper-2: #fff4ec;
+  --ink: #14160d;
+  --ink-2: #4e5243;
+  --ink-3: #5a5e50; /* 5.5:1 on --paper; was #6b6f60 at 4.24 */
+  --accent: #d1e030;
+  --accent-deep: #7e8a12;
+  --tint-2: #9eef80;
+  --tint-3: #fbd535;
+  --rule: #14160d;
+  --rule-line: #9fcd7a;
+  --danger: #a3301c;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14160d;
+  --paper-2: #1d2013;
+  --ink: #fff4ec;
+  --ink-2: #c3c7b6; /* 10.6:1 on --paper */
+  --ink-3: #a8ad99; /* 7.9:1 on --paper */
+  --accent: #d1e030;
+  --accent-deep: #d1e030;
+  --tint-2: #9eef80;
+  --tint-3: #fbd535;
+  --rule: #fff4ec;
+  /* A hairline wants presence, not legibility: ~2:1, matching how the green
+     rule sits on cream in the light theme rather than shouting on black. */
+  --rule-line: #3d552f;
+  --danger: #ff8d73;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-danger: var(--danger);
+
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --font-sans: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7.5rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  /* Mono is the default face for the whole document, not an opt-in. */
+  font-family: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: #14160d;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ── Type ─────────────────────────────────────────────────────────────────── */
+/*
+   Display type is clamped rather than stepped. Oswald at these sizes needs
+   negative tracking that scales WITH the size: a fixed -2px that looks right
+   at 48px leaves visible gaps at 200px. `em` keeps the ratio constant.
+*/
+.t-display {
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  font-size: clamp(3.25rem, 13vw, 15rem);
+}
+.t-h2 {
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.018em;
+  font-size: clamp(2.25rem, 6.5vw, 5.25rem);
+}
+.t-h3 {
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+.t-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.t-body {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+/* ── Dashed rules ─────────────────────────────────────────────────────────── */
+/*
+   A real dashed border, not a background image, so it prints and scales. The
+   colour is deliberately the accent's dark sibling rather than the accent
+   itself: lime hairlines on cream measure about 1.6:1 and vanish.
+*/
+.rule-dash {
+  border: 0;
+  border-top: 2px dashed var(--rule-line);
+}
+
+.band-invert {
+  --paper: #14160d;
+  --paper-2: #1d2013;
+  --ink: #fff4ec;
+  --ink-2: #c3c7b6;
+  --ink-3: #9aa08c;
+  --rule: #fff4ec;
+  --rule-line: #3d552f;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/*
+  Surfaces painted with a tint are light in BOTH themes, so anything sitting on
+  one has to keep dark ink. Without this the work cards inherit the dark
+  theme's cream text onto a lime card: 1.35:1, i.e. invisible.
+*/
+.on-tint,
+.row-flood:hover,
+.tag:hover,
+.nav-link[aria-current] {
+  --ink: #14160d;
+  --ink-2: #4e5243;
+  --ink-3: #5a5e50;
+  --rule: #14160d;
+  color: var(--ink);
+}
+
+/* ── Pills ────────────────────────────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.75rem 1.625rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.pill:hover,
+.pill:focus-visible {
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+/* The arrow runs ahead of the button it sits in. */
+.pill .arr {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+.pill:hover .arr,
+.pill:focus-visible .arr {
+  transform: translateX(4px);
+}
+.pill-solid {
+  background: var(--accent);
+  color: #14160d;
+  border-color: var(--ink);
+}
+.pill-ghost:hover {
+  background: var(--paper-2);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.5rem 1.125rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.58;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+.tag:hover {
+  background: var(--tint-2);
+  transform: translateY(-2px);
+}
+
+.row-flood {
+  transition: background-color 250ms ease;
+}
+.row-flood:hover {
+  background: var(--accent);
+}
+/* The index numeral is faint until its row is hovered, then it resolves and
+   kicks over. Both properties are on the numeral itself so the row only has
+   to change one thing. */
+.row-num {
+  transition:
+    color 250ms ease,
+    transform 250ms ease;
+}
+.row-flood:hover .row-num {
+  color: var(--ink);
+  transform: rotate(-6deg) scale(1.06);
+}
+
+/* ── Work cards lift as a block. */
+.proj-card {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+}
+.proj-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 0 -2px var(--ink);
+}
+
+/* ── Nav links underline rather than change colour: the palette has no
+      spare value for a hover state, and an underline costs none. */
+.nav-link {
+  transition:
+    opacity 200ms ease,
+    background-color 200ms ease;
+}
+.nav-link:not([aria-current]):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── The asterisk between ticker phrases turns continuously. */
+.ast {
+  display: inline-block;
+  animation: spin 7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── The badge breathes: it is the only thing in the hero that moves, so it
+      is what draws the eye to the name it sits on. */
+@keyframes breathe {
+  0%,
+  100% {
+    border-color: var(--ink);
+    color: var(--ink);
+    background: var(--paper-2);
+  }
+  50% {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #14160d;
+  }
+}
+.badge-breathe {
+  /* Ring and type scale with the viewport but stop at the reference's 220px
+     / 12px / 54px so they never outgrow the name they sit on. */
+  width: clamp(7rem, 11.5vw, 13.75rem);
+  border-width: clamp(5px, 0.63vw, 12px);
+  border-color: var(--ink);
+  animation: breathe 5s ease-in-out infinite;
+}
+.badge-breathe span {
+  font-size: clamp(1.5rem, 2.82vw, 3.375rem);
+}
+
+/* ── FAQ rows get the same flood treatment as the numbered rows. */
+.faq-row {
+  transition: background-color 250ms ease;
+}
+.faq-row:not([open]) > *:not(summary) {
+  display: none;
+}
+.faq-row:hover {
+  background: var(--paper-2);
+}
+
+/* ── Scroll reveal: desaturate, then resolve ──────────────────────────────── */
+/*
+   The signature motion of this design. Blocks arrive drained of colour and
+   fill in as they enter the viewport — the page resolves rather than slides.
+
+   `filter` is the only property animated, so this stays off the layout path.
+   It is applied by a data attribute rather than a class so that the default
+   (no JS, no hydration yet) is the FINISHED state: nothing is ever stuck
+   invisible if the observer never runs.
+*/
+[data-reveal="pending"] {
+  filter: grayscale(1) contrast(0.82) opacity(0.45);
+  transform: translateY(14px);
+}
+[data-reveal] {
+  transition:
+    filter 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal="shown"] {
+  filter: none;
+  transform: none;
+}
+
+/* ── Marquee ──────────────────────────────────────────────────────────────── */
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Sideways work rail ───────────────────────────────────────────────────── */
+.rail {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Hides the scrollbar without disabling the scrolling itself. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+/*
+   The rail is full-bleed so cards run off the right edge, but its first card
+   still has to line up with the section heading above it. This reproduces the
+   container's own left offset — half the leftover gutter plus its padding —
+   and `max()` keeps the small-screen padding when the viewport is narrower
+   than the container.
+*/
+.rail-inset {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  /*
+     scroll-snap-align:start snaps an item to the SCROLLPORT edge, which does
+     not know about padding — so with padding alone the container silently
+     scrolled itself by the inset on load and the first card sat flush against
+     the window. scroll-padding is the property that moves the snap line.
+     It has to track padding-left exactly or the two fight each other.
+  */
+  scroll-padding-left: 1.25rem;
+}
+/* Tracks the page gutter: px-5 -> sm:px-8 -> lg:px-16. */
+@media (min-width: 640px) {
+  .rail-inset {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    scroll-padding-left: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .rail-inset {
+    padding-left: 4rem;
+    padding-right: 4rem;
+    scroll-padding-left: 4rem;
+  }
+}
+
+/* ── Highlight block (manifesto) ──────────────────────────────────────────── */
+.hl {
+  display: inline;
+  padding: 0 0.12em;
+  color: #14160d;
+  /* Later lines paint over earlier ones, so the stack reads top-to-bottom. */
+  position: relative;
+}
+
+.dot-live {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent);
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px rgb(209 224 48 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* End states that are not the resting state, pinned explicitly. */
+  .marquee-track {
+    transform: none !important;
+    animation: none !important;
+  }
+  [data-reveal] {
+    filter: none !important;
+    transform: none !important;
+  }
+  .ast {
+    animation: none !important;
+    transform: none !important;
+  }
+  .badge-breathe {
+    animation: none !important;
+    border-color: var(--ink) !important;
+    background: var(--paper-2) !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

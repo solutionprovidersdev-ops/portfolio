@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "main": ".open-next/worker.js",
+  // Workers needs an explicit date to opt into current runtime behaviour.
+  "compatibility_date": "2026-12-29",
+  // nodejs_compat: the Next.js server runtime reaches for Node built-ins.
+  // global_fetch_strictly_public: makes fetches to your own domain go back out
+  // through the CDN rather than looping inside the Worker.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+  // No vars block on purpose: RESEND_API_KEY, CONTACT_FROM and CONTACT_TO are
+  // secrets and must be set with `wrangler secret put`, never written here.
+  // This file is committed; secrets in it would be published with the repo.
+}
