@@ -45,7 +45,14 @@ export function Footer() {
             {footer.backToTop}
             <span aria-hidden="true">&uarr;</span>
           </a>
-          <span>{footer.builtWith}</span>
+          <a
+            href={footer.source.href}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="hover:text-ink transition-colors"
+          >
+            {footer.source.label}
+          </a>
         </div>
       </div>
     </footer>

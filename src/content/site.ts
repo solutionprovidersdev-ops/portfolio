@@ -393,10 +393,28 @@ export const faqs = [
 ] as const;
 
 // ── Contact ─────────────────────────────────────────────────────────────────
-/** Footer sign-off. No contact pitch here: `<Contact>` sits directly above. */
+/**
+ * Footer sign-off. No contact pitch here: `<Contact>` sits directly above.
+ *
+ * This slot used to read "Built with Next.js". It was dropped because it tells
+ * a client nothing, does not distinguish you to a developer (Next.js is the
+ * default choice for a site like this), and sits in the same slot and tone as
+ * "Made with Webflow" or "Powered by WordPress" -- badges whose whole purpose
+ * is to credit the tool that did the building. On a site whose argument is
+ * that one person builds the whole thing, the last line handing credit to a
+ * framework works against it.
+ *
+ * A link to the source is the opposite: not a label but something a technical
+ * reader can open and check.
+ */
 export const footer = {
   backToTop: "Back to top",
-  builtWith: "Built with Next.js",
+  source: {
+    label: "Source on GitHub",
+    // Verified public and reachable before shipping. A social link on this
+    // site once went out as a live 404, so URLs here get checked.
+    href: "https://github.com/solutionprovidersdev-ops/portfolio",
+  },
 } as const;
 
 export const contact = {
