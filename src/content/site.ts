@@ -29,22 +29,23 @@ export const site = {
   role: "Software developer",
   /**
    * Canonical origin. Feeds metadataBase, the canonical tag, OG tags, the
-   * sitemap, robots.txt and the JSON-LD @ids — eleven call sites in total,
-   * which is why it is read from one place.
+   * sitemap, robots.txt and the JSON-LD @ids — eleven call sites, which is
+   * why it is read from one place.
    *
-   * Set NEXT_PUBLIC_SITE_URL to override per environment (on Cloudflare:
-   * `wrangler secret put` is for secrets, but this is public, so put it in
-   * `vars` in wrangler.jsonc). It must be a bare origin with no trailing
-   * slash, because the code concatenates paths onto it.
+   * This is a BUILD-time value, not a runtime one. Every route prerenders
+   * during `next build`, so the origin is already written into the HTML
+   * before the worker is uploaded. A `vars` entry in wrangler.jsonc would be
+   * read too late to have any effect; override it in the build environment
+   * instead:
    *
-   * The fallback is a placeholder on purpose: a wrong-but-plausible default
-   * would ship silently, whereas example.com is obvious the moment anyone
-   * looks at a share preview.
+   *   NEXT_PUBLIC_SITE_URL=https://sahilrana.dev npm run cf:deploy
+   *
+   * No trailing slash — paths are concatenated onto it.
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(
-    /\/+$/,
-    "",
-  ),
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    "https://portfolio.solution-providers-dev.workers.dev"
+  ).replace(/\/+$/, ""),
   /**
    * The address from your CV's contact block. Double-check you want this one
    * on a public page — it will be scraped.
