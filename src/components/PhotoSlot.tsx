@@ -14,6 +14,13 @@ import portrait from "../../public/portrait.webp";
  * the file over untouched, so the encoding has to be right in the source
  * rather than negotiated per request.
  *
+ * The slot is deliberately small. The source photo is a wide shot with the
+ * subject about four metres away, so a crop tight enough to read as a portrait
+ * is only ~400px wide in the original and the shipped file is already an
+ * upscale of that. At 18rem (288px) the 600px file is a true 2x on a retina
+ * screen; at the 23rem it used to be, it was 1.6x and visibly soft. Enlarging
+ * this again needs a new photo, not a bigger number here.
+ *
  * loading="eager" + fetchPriority="high": the slot sits above the fold beside
  * the h1, so it must not lazy-load and pop in late. NOT `priority` — that prop
  * is deprecated as of Next.js 16 and is silently ignored, which is exactly how
@@ -30,7 +37,7 @@ export function PhotoSlot() {
         fill
         loading="eager"
         fetchPriority="high"
-        sizes="(min-width: 1024px) 24rem, 60vw"
+        sizes="(min-width: 1024px) 18rem, 16rem"
         className="object-cover"
         placeholder="blur"
       />

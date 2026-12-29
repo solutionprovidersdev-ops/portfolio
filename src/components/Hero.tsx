@@ -16,7 +16,10 @@ export function Hero() {
   const last = rest.join(" ");
 
   return (
-    <section id="top" className="px-5 pt-16 pb-16 sm:px-8 sm:pt-20 sm:pb-24 lg:px-16 lg:pt-24">
+    <section
+      id="top"
+      className="px-5 pt-16 pb-16 sm:px-8 sm:pt-20 sm:pb-24 lg:px-16 lg:pt-24"
+    >
       <div className="relative">
         <h1>
           <span className="sr-only">
@@ -38,7 +41,7 @@ export function Hero() {
           below everything on a phone, where overlapping type on a face at
           375px just makes both unreadable.
         */}
-        <div className="pointer-events-none mt-8 lg:absolute lg:top-0 lg:right-0 lg:z-10 lg:mt-0 lg:w-[27%] lg:max-w-[23rem]">
+        <div className="pointer-events-none mt-8 max-w-[16rem] lg:absolute lg:top-0 lg:right-0 lg:z-10 lg:mt-0 lg:w-[22%] lg:max-w-[18rem]">
           <PhotoSlot />
         </div>
 

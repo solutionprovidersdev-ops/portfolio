@@ -162,18 +162,12 @@ export type Project = {
    */
   hardPart: { title: string; body: string };
   stack: readonly string[];
-  /**
-   * Screenshot of the live product, in public/work. All three are cropped to
-   * the same 1400x580 banner so the section keeps one rhythm; if you swap one
-   * out, match that size or the rows will jump about.
-   */
-  image: string;
-  /**
-   * Describes the screenshot for anyone who cannot see it. Say what the
-   * product looks like, not "screenshot of X", which a screen reader has
-   * already worked out from the context.
-   */
-  imageAlt: string;
+  /*
+    No image field. The work cards used to carry a screenshot banner; the
+    redesign replaced them with tinted text cards and nothing has rendered a
+    screenshot since. The three files in public/work went with this change
+    rather than being served to nobody.
+  */
 };
 
 export const projects: readonly Project[] = [
@@ -197,9 +191,6 @@ export const projects: readonly Project[] = [
       body: "A spoken consultation wanders. The output cannot. Every session has to come out the other end as the same set of artifacts: a blueprint, UI mockups, a prototype that opens in a browser. So the work is holding a fixed structure over a conversation that has none, and then billing credits accurately against model calls whose cost is not known until after they finish.",
     },
     stack: ["Next.js", "Supabase", "Claude API", "ElevenLabs", "TypeScript"],
-    image: "/work/piltox.webp",
-    imageAlt:
-      "The Piltox landing page, headed 'Validate your startup idea and get it build-ready, all in one place', beside a mockup of the AI consultation chat and the blueprint it produces.",
   },
   {
     name: "BetsFunder",
@@ -219,9 +210,6 @@ export const projects: readonly Project[] = [
       body: "Odds move constantly and money rides on them, so a stale price on screen is not a cosmetic bug. Whatever a user acts on has to be what gets recorded. On top of that the challenge rules, the ones that decide whether somebody keeps a funded account, have to reach the same verdict every time while the data behind them never stops arriving.",
     },
     stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Tailwind CSS"],
-    image: "/work/betsfunder.webp",
-    imageAlt:
-      "The BetsFunder trading dashboard on a dark navy background, with a sports sidebar, profit boost cards for NFL and NBA, and a headline about winning the draft.",
   },
   {
     name: "Accolade",
@@ -242,9 +230,6 @@ export const projects: readonly Project[] = [
       body: "An agency writes its brief in prose. The product has to answer it with people. That means pulling structure out of free text, matching it against creative profiles that describe their own work in wildly different language, and coming back with a list short enough that an agency will trust it instead of scrolling past it.",
     },
     stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL"],
-    image: "/work/accolade.webp",
-    imageAlt:
-      "A creative's profile inside Accolade: their name and role, then a row of three portfolio projects with cover images and the client and agency credited under each.",
   },
 ] as const;
 
