@@ -55,7 +55,6 @@ export const metadata: Metadata = {
     template: `%s · ${site.name}`,
   },
   description: seo.description,
-  keywords: [...seo.keywords],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,

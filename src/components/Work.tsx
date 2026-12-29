@@ -19,7 +19,11 @@ export function Work() {
   return (
     <section id="work" className="py-20 sm:py-28">
       <div className="px-5 sm:px-8 lg:px-16">
-        <SectionHead index="02" title="Selected work" meta="// Scroll sideways &rarr;" />
+        <SectionHead
+          index="01"
+          title="Selected work"
+          meta="// Scroll sideways &rarr;"
+        />
       </div>
 
       <div className="rail rail-inset mt-10 pb-4">
@@ -77,7 +81,9 @@ export function Work() {
             <ul className="space-y-5">
               {alsoBuilt.map((item) => (
                 <li key={item.title}>
-                  <h3 className="mb-1 text-[0.8125rem] font-medium">{item.title}</h3>
+                  <h3 className="mb-1 text-[0.8125rem] font-medium">
+                    {item.title}
+                  </h3>
                   <p className="text-ink-2 text-[0.75rem] leading-relaxed">
                     {item.body}
                   </p>

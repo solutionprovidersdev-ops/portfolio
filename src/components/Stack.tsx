@@ -12,7 +12,11 @@ export function Stack() {
 
   return (
     <section id="stack" className="px-5 py-20 sm:px-8 lg:px-16 sm:py-28">
-      <SectionHead index="01" title="What I work with" meta="// Languages & tools" />
+      <SectionHead
+        index="02"
+        title="What I work with"
+        meta="// Languages & tools"
+      />
 
       <ol>
         {groups.map(([group, items], i) => (

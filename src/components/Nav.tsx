@@ -6,8 +6,8 @@ import { MobileMenu } from "./MobileMenu";
 import { Arrow } from "./Arrow";
 
 const LINKS = [
-  { id: "stack", label: "Stack" },
   { id: "work", label: "Work" },
+  { id: "stack", label: "Stack" },
   { id: "services", label: "Services" },
   { id: "faq", label: "FAQ" },
 ] as const;
@@ -73,7 +73,10 @@ export function Nav() {
           </span>
         </a>
 
-        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
+        <nav
+          aria-label="Sections"
+          className="hidden items-center gap-1 md:flex"
+        >
           {LINKS.map((link) => {
             const isActive = active === link.id;
             return (

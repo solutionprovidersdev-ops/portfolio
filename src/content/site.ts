@@ -67,18 +67,11 @@ export const seo = {
   title: "Sahil Rana · Software Developer",
   description:
     "Software developer, six years in. I build complete web products start to finish, from the interface down to the database. React, Next.js, TypeScript, NestJS, Postgres.",
-  /** Google ignores this tag. Kept because other tools read it; harmless. */
-  keywords: [
-    "freelance software developer",
-    "full-stack developer for hire",
-    "freelance Next.js developer",
-    "React developer for hire",
-    "TypeScript developer",
-    "NestJS developer",
-    "AI integration developer",
-    "Claude API developer",
-    "Sahil Rana",
-  ],
+  /*
+    No keywords array. Google has ignored the meta keywords tag since 2009,
+    nothing else here read it, and it was quietly the last place on the site
+    still saying "freelance" after that word was dropped from the title.
+  */
 } as const;
 
 /**
@@ -127,7 +120,7 @@ export const hero = {
    */
   headline: "I build complete web products, start to finish.",
   subline:
-    "Six years building software people actually use. I work in React, Next.js, TypeScript, NestJS and Postgres, and I handle the whole thing: the interface, the API, the database, the login, the payments. Lately a lot of AI work too.",
+    "Six years building software people actually use. I work in React, Next.js, TypeScript, NestJS and Postgres, across the interface, the API, the database, the login and the payments. Lately a lot of AI work too.",
   primaryCta: { label: "Start a project", href: "#contact" },
   secondaryCta: { label: "See selected work", href: "#work" },
 } as const;
@@ -239,14 +232,14 @@ export const projects: readonly Project[] = [
     title:
       "A curated network that matches directors and photographers with brands",
     problem:
-      "An agency briefing a shoot has to dig through hundreds of portfolios to find the two or three people who actually fit. Accolade reads the brief and does that part for them.",
+      "An agency briefing a shoot has to dig through hundreds of portfolios to find the two or three who fit. Accolade reads the brief and does that part for them.",
     approach:
       "The whole application. Architecture, components, routing, the APIs and the database, plus the brief-matching flow, the creative profiles and the auth.",
     outcome: "Live and being used. I still maintain it.",
     status: "Live",
     hardPart: {
       title: "Turning a paragraph of brief into a shortlist",
-      body: "An agency writes its brief in prose. The product has to answer it with people. That means pulling structure out of free text, matching it against creative profiles that describe their own work in wildly different language, and coming back with a list short enough that an agency will actually trust it instead of scrolling past it.",
+      body: "An agency writes its brief in prose. The product has to answer it with people. That means pulling structure out of free text, matching it against creative profiles that describe their own work in wildly different language, and coming back with a list short enough that an agency will trust it instead of scrolling past it.",
     },
     stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL"],
     image: "/work/accolade.webp",
@@ -282,7 +275,7 @@ export const alsoBuilt = [
 export const services = [
   {
     title: "Build your product, end to end",
-    body: "You've got an idea, or designs, and nobody to actually build the thing. I'll take it from an empty repo to launched and handle all of it. Multi-tenant setups, roles and permissions, Stripe subscriptions, the admin panel you'll actually run the business from. I own the outcome instead of waiting to be handed tickets. That's how all three products above got built.",
+    body: "You've got an idea, or designs, and nobody to build it. I'll take it from an empty repo to launched and handle all of it. Multi-tenant setups, roles and permissions, Stripe subscriptions, the admin panel you'll actually run the business from. I own the outcome instead of waiting to be handed tickets. That's how all three products above got built.",
     keywords: [
       "full-stack development",
       "Next.js development",
@@ -320,8 +313,8 @@ export const services = [
 // ── About ───────────────────────────────────────────────────────────────────
 export const about = {
   paragraphs: [
-    "I've been building software for six years. Most of that time I've been the one who owns the whole thing rather than the one picking tickets off a board, which also means that when something breaks at 11pm it's my problem.",
-    "I shipped three products in 2026. I built each of them front to back: the interface, the APIs, the database, the login, the billing, the AI underneath. All three are still live and I still look after them.",
+    "I've been building software for six years. Most of that time I've been the one who owns the product rather than the one picking tickets off a board, which also means that when something breaks at 11pm it's my problem.",
+    "I shipped three products in 2026 and built each one myself. All three are still live and I still look after them.",
     "The stuff I care about is mostly invisible when it works. Pages that load on a bad connection. Forms that don't throw away what you typed. Error messages that say something useful instead of 'something went wrong'. Nobody notices any of it until it's missing.",
     "I'll tell you if I think a plan is wrong. And I'd rather cut scope than hand you something half-finished on the date we agreed.",
   ],
@@ -355,14 +348,14 @@ export const about = {
     "Auth & payments": ["Stripe", "Clerk", "NextAuth", "Supabase Auth"],
     AI: ["Claude API", "OpenAI API", "Gemini", "ElevenLabs", "Vercel AI SDK"],
     Deploy: ["Vercel", "Railway", "Docker", "AWS"],
-    Also: [
-      "Git",
-      "n8n",
-      "Web3 (Ethereum, BNB Chain)",
-      "Performance",
-      "SEO",
-      "Accessibility",
-    ],
+    /*
+      Git is not a differentiator, and "Performance", "SEO" and
+      "Accessibility" are not technologies. All four used to sit in an "Also"
+      group and made an otherwise credible list read as a grab bag. The third
+      About paragraph makes those three claims properly, in terms of what they
+      mean for someone using the thing, which is worth more than a chip.
+    */
+    "Automation & Web3": ["n8n", "Web3 (Ethereum, BNB Chain)"],
   },
   education: "Master of Computer Applications",
 } as const;
@@ -391,16 +384,6 @@ export const faqs = [
     question: "What do you need from me to get started?",
     answer:
       "Less than you probably think. A few paragraphs on what the product is meant to do and who it is for, whatever designs or notes already exist, and one person who can make decisions without going to a committee. If there is an existing codebase or an API, access to those. If you have none of it and just have the idea, that is fine too, we can work it out on a call.",
-  },
-  {
-    question: "What does 'end to end' actually mean here?",
-    answer:
-      "It means I build the whole thing instead of one layer of it and then a handover. Interface, APIs, database, login, billing, deployment. All three products above are mine front to back, which is why I can tell you what a change will cost instead of guessing at somebody else's half. If something needs a real specialist, heavy infrastructure or serious data work, I'll say so rather than learn it on your budget.",
-  },
-  {
-    question: "Can you work with an existing codebase?",
-    answer:
-      "That's often exactly why people call. I'll read the code before I quote. Then I'll tell you honestly whether it's worth repairing or worth replacing, because those are very different bills and you should know which one you're facing.",
   },
   {
     question: "Can you work alongside my existing team?",

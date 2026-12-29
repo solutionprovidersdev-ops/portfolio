@@ -22,8 +22,8 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Manifesto />
-        <Stack />
         <Work />
+        <Stack />
         <Services />
         <About />
         <Faq />
