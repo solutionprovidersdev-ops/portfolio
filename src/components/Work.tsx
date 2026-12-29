@@ -26,7 +26,27 @@ export function Work() {
         />
       </div>
 
-      <div className="rail rail-inset mt-10 pb-4">
+      {/*
+        tabIndex, role and a label on the rail itself.
+
+        The last card carries the smaller builds and holds no link, so it has
+        nothing focusable inside it. Tabbing through the three project links
+        scrolls those cards into view, and then stops: without a focus stop on
+        the container there is no way to scroll any further, and three projects
+        are unreachable. Chrome 127 and later hides this by making scroll
+        containers keyboard-focusable on their own; Safari and Firefox do not,
+        so the attribute has to be here.
+
+        role="region" with a name is what makes the focus stop explicable: a
+        screen reader announces a named region rather than a bare group, so
+        landing on it reads as arriving somewhere instead of a dead tab stop.
+      */}
+      <div
+        className="rail rail-inset mt-10 pb-4"
+        tabIndex={0}
+        role="region"
+        aria-label="Selected work, scrolls sideways"
+      >
         {projects.map((project, i) => (
           <Reveal
             key={project.name}
