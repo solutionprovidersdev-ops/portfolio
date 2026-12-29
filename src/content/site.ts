@@ -147,14 +147,8 @@ export type Project = {
   /** Displayed domain, without the protocol. */
   urlLabel?: string;
   period: string;
-  category: string;
-  title: string;
   /** What the product is for, in plain language. */
   problem: string;
-  /** What you personally owned and built. */
-  approach: string;
-  /** What shipped. Honest and concrete, no invented metrics. */
-  outcome: string;
   /**
    * Shown in the hero's status panel. Say what is actually true: if something
    * goes offline or gets handed over, change this and the outcome line
@@ -185,15 +179,8 @@ export const projects: readonly Project[] = [
     url: "https://piltox.com",
     urlLabel: "piltox.com",
     period: "2026",
-    category: "AI SaaS",
-    title:
-      "An AI platform that pressure-tests a startup idea and hands back a blueprint",
     problem:
       "Founders burn months and a lot of money building something before they find out whether anyone wants it. Piltox turns that first step into a guided session. You come out of it with a blueprint, UI mockups and a working HTML prototype.",
-    approach:
-      "All of it. The interface, the AI workflows, the database, the login, and a credit system for billing. Claude API runs the consultation itself, ElevenLabs does the live voice, and the whole thing sits on Next.js and Supabase.",
-    outcome:
-      "Live at piltox.com. Consultations, blueprints and payments are all running.",
     status: "Live",
     hardPart: {
       title: "Making a conversation produce something you can build from",
@@ -206,13 +193,8 @@ export const projects: readonly Project[] = [
     url: "https://betsfunder.com",
     urlLabel: "betsfunder.com",
     period: "Since 2026",
-    category: "Sports trading platform",
-    title: "A skill-based sports trading platform built on live odds",
     problem:
       "Odds that never stop moving. Challenge rules that decide whether someone keeps their funded account. Checkout, referrals, all of it. And every bit has to stay readable to someone making a call in a few seconds.",
-    approach:
-      "Everything, from an empty repo to production. The architecture, the component system, the APIs, the database, and every screen a user touches: sign-up, live trading, challenge checkout, referrals.",
-    outcome: "Live in production with real users on it. I still maintain it.",
     status: "Live",
     hardPart: {
       title: "Numbers that change while you are reading them",
@@ -225,14 +207,8 @@ export const projects: readonly Project[] = [
     url: "https://app.accolade.works",
     urlLabel: "app.accolade.works",
     period: "Since 2026",
-    category: "AI-matched creative network",
-    title:
-      "A curated network that matches directors and photographers with brands",
     problem:
       "An agency briefing a shoot has to dig through hundreds of portfolios to find the two or three who fit. Accolade reads the brief and does that part for them.",
-    approach:
-      "The whole application. Architecture, components, routing, the APIs and the database, plus the brief-matching flow, the creative profiles and the auth.",
-    outcome: "Live and being used. I still maintain it.",
     status: "Live",
     hardPart: {
       title: "Turning a paragraph of brief into a shortlist",

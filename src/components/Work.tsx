@@ -47,7 +47,16 @@ export function Work() {
                 {project.problem}
               </p>
 
-              <p className="t-label !text-ink/60 mb-1.5">The hard part</p>
+              {/*
+                The heading is the project's own hard-part title, not a generic
+                "The hard part" label. These lines were written and then never
+                rendered; they are the sharpest writing on the site, and a
+                specific heading gives the eye somewhere to land before the
+                paragraph underneath, which is the densest text on the card.
+              */}
+              <p className="t-label !text-ink/60 mb-1.5">
+                {project.hardPart.title}
+              </p>
               <p className="mb-6 text-[0.75rem] leading-relaxed opacity-85">
                 {project.hardPart.body}
               </p>
