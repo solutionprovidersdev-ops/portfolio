@@ -1,4 +1,4 @@
-import { footer, site, socials } from "@/content/site";
+import { footer, site } from "@/content/site";
 
 /**
  * Evaluated once at module scope (build time), not during render.
@@ -8,39 +8,27 @@ import { footer, site, socials } from "@/content/site";
 const year = new Date().getFullYear();
 
 /**
- * Deliberately thin. An email CTA lived here briefly, but `<Contact>` sits
- * immediately above with the same address and a form, so it restated the
- * previous section rather than adding to it. The footer's job here is to close
- * the page, not to pitch again.
+ * Deliberately thin, and thinner than it was twice over.
+ *
+ * An email CTA lived here briefly, and so did the Instagram and GitHub pills.
+ * Both repeated `<Contact>`, which sits immediately above: the social links
+ * were only 421px from the identical pair in its "Elsewhere" block, close
+ * enough that both were on screen at once. There they are labelled and sit
+ * beside the email, which is where someone deciding how to make contact is
+ * actually looking. Here they were decoration.
+ *
+ * A RANA wordmark and a dashed rule went the same way. The name is already
+ * the largest thing on the page, set across two lines in the hero, and the
+ * copyright line below repeats it in full; a third setting of it under a
+ * divider was ceremony around three small pieces of text.
+ *
+ * What is left is one row: whose site this is, a way back up, and what it was
+ * built with. The footer's job is to end the document, not to pitch again.
  */
 export function Footer() {
   return (
     <footer className="border-ink border-t">
       <div className="px-5 py-10 sm:px-8 sm:py-12 lg:px-16">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <span className="font-display text-xl leading-none font-bold tracking-tight uppercase">
-            {site.name.split(" ")[1] ?? site.name}
-          </span>
-
-          {socials.length > 0 && (
-            <nav aria-label="Elsewhere" className="flex flex-wrap gap-2">
-              {socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="pill pill-ghost"
-                >
-                  {social.label}
-                </a>
-              ))}
-            </nav>
-          )}
-        </div>
-
-        <hr className="rule-dash my-7" />
-
         <div className="t-label flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <span>
             © {year} {site.name}
