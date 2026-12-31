@@ -1,10 +1,8 @@
-import { about } from "@/content/site";
-
 /**
  * The lime band across the very top. It is decoration, so the visible track is
  * hidden from assistive tech and the words are not repeated to a screen
  * reader — there is a single readable copy in the markup for anyone who wants
- * it, and the duplicate exists only so the loop has no seam.
+ * it, and the repeats exist only so the loop has no seam.
  */
 const PHRASES = [
   "Building front and back",
@@ -15,11 +13,18 @@ const PHRASES = [
   "AI that does something useful",
 ] as const;
 
+/*
+  The loop slides the track by half its width, so each half must be at least as
+  wide as the viewport or a gap opens before it restarts. One run of phrases is
+  about 1550px; three cover screens up to roughly 4600px.
+*/
+const RUNS_PER_HALF = 3;
+
 export function Ticker() {
-  const run = [...PHRASES, ...PHRASES];
+  const run = Array.from({ length: RUNS_PER_HALF * 2 }, () => PHRASES).flat();
 
   return (
-    <div className="on-tint border-ink bg-accent marquee border-b-2">
+    <div className="border-ink bg-accent marquee border-b-2">
       <p className="sr-only">{PHRASES.join(". ")}.</p>
       <div className="marquee-track" aria-hidden="true">
         {run.map((phrase, i) => (
@@ -35,6 +40,3 @@ export function Ticker() {
     </div>
   );
 }
-
-/** Kept in one place so the stack count in the hero cannot drift from reality. */
-export const TECH_COUNT = new Set(Object.values(about.stack).flat()).size;

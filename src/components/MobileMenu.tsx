@@ -7,10 +7,10 @@ type Link = { label: string; href: string };
 /**
  * The small-screen navigation.
  *
- * Below 640px the bar cannot hold the name, three section links, the theme
- * toggle and the contact button without everything getting cramped, so the
- * links and the contact button move in here. The toggle stays out in the bar,
- * because changing the theme should not require opening a menu first.
+ * Below 768px the bar cannot hold the name, the section links and the contact
+ * button without everything getting cramped, so the links and the button move
+ * in here. The breakpoint has to match the one on <nav> in Nav.tsx, or there
+ * is a range of widths with no section links at all.
  */
 export function MobileMenu({ links }: { links: readonly Link[] }) {
   const [open, setOpen] = useState(false);
@@ -38,7 +38,7 @@ export function MobileMenu({ links }: { links: readonly Link[] }) {
      * behind the breakpoint, so aria-expanded lies about a menu that is no
      * longer on screen, and it reappears when the window shrinks again.
      */
-    const wide = window.matchMedia("(min-width: 640px)");
+    const wide = window.matchMedia("(min-width: 768px)");
     function onChange() {
       if (wide.matches) setOpen(false);
     }
@@ -47,7 +47,7 @@ export function MobileMenu({ links }: { links: readonly Link[] }) {
   }, []);
 
   return (
-    <div className="sm:hidden">
+    <div className="md:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -73,19 +73,19 @@ export function MobileMenu({ links }: { links: readonly Link[] }) {
 
       <div
         id={panelId}
-        className={`bg-paper border-line absolute inset-x-0 top-full border-b transition duration-200 ${
+        className={`bg-paper border-ink absolute inset-x-0 top-full border-b-2 transition duration-200 ${
           open
             ? "visible translate-y-0 opacity-100"
             : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <ul className="divide-line divide-y px-6 py-2">
+        <ul className="divide-ink/20 divide-y px-6 py-2">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="t-serif text-ink block py-4 text-xl"
+                className="t-h3 text-ink block py-4"
               >
                 {link.label}
               </a>

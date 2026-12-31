@@ -3,11 +3,9 @@
  * Email delivery.
  *
  * Talks to Resend's REST API directly — no SDK, no extra dependency.
- * The only thing it needs is a RESEND_API_KEY in the environment.
  *
- * ⚠ NOT YET CONNECTED. Until you provision Resend (see README → "Wiring up
- *   email"), `isEmailConfigured()` is false and the contact form will say so
- *   out loud rather than pretending the message was sent.
+ * Without RESEND_API_KEY, CONTACT_FROM and CONTACT_TO, `isEmailConfigured()`
+ * is false and the contact form says so rather than pretending it sent.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -18,7 +16,7 @@ const USER_AGENT = "portfolio-contact-form/1.0";
 
 export class EmailNotConfiguredError extends Error {
   constructor() {
-    super("Email is not configured: RESEND_API_KEY and CONTACT_FROM are required.");
+    super("Email is not configured: RESEND_API_KEY, CONTACT_FROM and CONTACT_TO are required.");
     this.name = "EmailNotConfiguredError";
   }
 }

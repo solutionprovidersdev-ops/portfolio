@@ -3,10 +3,6 @@ import { JetBrains_Mono, Oswald } from "next/font/google";
 import { seo, site } from "@/content/site";
 import "./globals.css";
 
-/**
- * Display serif. Variable, with optical sizing — the CSS drives `opsz` up at
- * large sizes for the high-contrast cut Fraunces was drawn for. WONK stays 0.
- */
 /*
  * Two faces, and the split is the point.
  *
@@ -34,18 +30,15 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const headScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}if(!("scrollRestoration" in history))return;history.scrollRestoration="manual";var r=false;try{var n=performance.getEntriesByType("navigation")[0];r=n?n.type==="reload":performance.navigation&&performance.navigation.type===1}catch(e){}var go=function(){if(r){try{if(location.hash){history.replaceState(null,"",location.pathname+location.search)}}catch(e){}window.scrollTo(0,0);return}var h=location.hash;if(!h||h.length<2)return;var el=null;try{el=document.querySelector(h)}catch(e){}if(el){el.scrollIntoView({behavior:"instant",block:"start"})}};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",go,{once:true})}else{go()}})()`;
+const headScript = `(function(){if(!("scrollRestoration" in history))return;history.scrollRestoration="manual";var r=false;try{var n=performance.getEntriesByType("navigation")[0];r=n?n.type==="reload":performance.navigation&&performance.navigation.type===1}catch(e){}var go=function(){if(r){try{if(location.hash){history.replaceState(null,"",location.pathname+location.search)}}catch(e){}window.scrollTo(0,0);return}var h=location.hash;if(!h||h.length<2)return;var el=null;try{el=document.querySelector(h)}catch(e){}if(el){el.scrollIntoView({behavior:"instant",block:"start"})}};if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",go,{once:true})}else{go()}})()`;
 
 /**
  * Paints the browser's own UI (the address bar on Android, the title bar of an
  * installed window) to match the page, so the site does not end at a strip of
- * someone else's grey. Values are --paper from globals.css, light and dark.
+ * someone else's grey. The value is --paper from globals.css.
  */
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6e6d9" },
-    { media: "(prefers-color-scheme: dark)", color: "#14160d" },
-  ],
+  themeColor: "#f6e6d9",
 };
 
 export const metadata: Metadata = {
@@ -90,8 +83,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="light"
-      suppressHydrationWarning
       className={`${oswald.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <head>

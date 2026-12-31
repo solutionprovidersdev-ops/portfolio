@@ -24,7 +24,7 @@ export function About() {
               ["Based in", site.locationLine],
               ["Education", about.education],
               ["Hours", site.timezone],
-              ["Reply time", "Within a day"],
+              ["Reply time", "Within a working day"],
             ].map(([term, value]) => (
               <div key={term}>
                 <dt className="t-label mb-1.5">{term}</dt>

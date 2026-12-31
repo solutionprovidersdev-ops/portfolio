@@ -54,10 +54,10 @@ export function Work() {
             className="w-[min(86vw,30rem)]"
           >
             <article
-              className="proj-card on-tint border-ink text-ink flex h-full flex-col rounded-2xl border p-6 sm:p-7"
+              className="proj-card border-ink text-ink flex h-full flex-col rounded-2xl border p-6 sm:p-7"
               style={{ background: TINTS[i % TINTS.length] }}
             >
-              <p className="t-label !text-ink/60 mb-5">
+              <p className="t-label !text-ink/75 mb-5">
                 №{String(i + 1).padStart(2, "0")} &mdash; {project.period}
               </p>
 
@@ -74,7 +74,7 @@ export function Work() {
                 specific heading gives the eye somewhere to land before the
                 paragraph underneath, which is the densest text on the card.
               */}
-              <p className="t-label !text-ink/60 mb-1.5">
+              <p className="t-label !text-ink/75 mb-1.5">
                 {project.hardPart.title}
               </p>
               <p className="mb-6 text-[0.875rem] leading-relaxed opacity-85 sm:text-[0.75rem]">

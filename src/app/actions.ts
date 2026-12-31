@@ -49,7 +49,10 @@ export async function submitContact(
 
   // Throttle per client IP (best effort — see lib/rate-limit.ts).
   const headerList = await headers();
+  // cf-connecting-ip first: Cloudflare sets it, so a visitor cannot forge it the
+  // way they can prepend to x-forwarded-for. The others cover local runs.
   const ip =
+    headerList.get("cf-connecting-ip") ||
     headerList.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     headerList.get("x-real-ip") ||
     "unknown";
@@ -66,7 +69,7 @@ export async function submitContact(
     // Loud on purpose. Better a visible gap than a form that silently eats leads.
     console.error(
       "[contact] Email provider not configured — message NOT delivered.\n" +
-        "Set RESEND_API_KEY, CONTACT_FROM and CONTACT_TO. See README → 'Wiring up email'.\n",
+        "Set RESEND_API_KEY, CONTACT_FROM and CONTACT_TO. See README → 'Contact form'.\n",
       { name, email, length: message.length },
     );
     return {

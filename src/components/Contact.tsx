@@ -49,7 +49,7 @@ export function Contact() {
                 <dt className="t-label mb-2">Availability</dt>
                 <dd className="flex items-center gap-2.5 text-[0.8125rem]">
                   <span className="dot-live" aria-hidden="true" />
-                  {contact.note}
+                  {contact.availability}
                 </dd>
               </div>
             </dl>

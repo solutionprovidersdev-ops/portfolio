@@ -34,27 +34,23 @@ export function Nav() {
     Scroll-spy. One observer over all the sections rather than a scroll
     listener doing getBoundingClientRect on every frame.
 
-    The rootMargin pins the "active line" near the top third of the viewport:
-    without it, a tall section is considered visible long after the next one
-    has arrived, and the pill lags behind what you are actually reading.
+    The rootMargin shrinks the viewport to a single line 30% of the way down,
+    so exactly one section is active at a time. Every section is observed, not
+    just the linked ones: reaching the hero, About or Contact has to clear the
+    pill rather than leave the previous link lit.
   */
   useEffect(() => {
-    const sections = LINKS.map((l) => document.getElementById(l.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    if (sections.length === 0) return;
-
     const io = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
+        const current = entries.find((e) => e.isIntersecting);
+        if (current) setActive(current.target.id);
       },
-      { rootMargin: "-18% 0px -68% 0px", threshold: 0 },
+      { rootMargin: "-30% 0px -70% 0px", threshold: 0 },
     );
 
-    sections.forEach((s) => io.observe(s));
+    document
+      .querySelectorAll("main > section")
+      .forEach((section) => io.observe(section));
     return () => io.disconnect();
   }, []);
 
@@ -103,7 +99,7 @@ export function Nav() {
             `.pill` sets display: inline-flex and lives outside any cascade
             layer, while Tailwind's `hidden` is inside the utilities layer
             that `@import "tailwindcss"` sets up. Unlayered rules beat layered
-            ones whatever the source order, so `hidden sm:inline-flex` on a
+            ones whatever the source order, so `hidden md:inline-flex` on a
             `.pill` is silently dead: this button rendered on every phone
             alongside the hamburger, giving the header two CTAs and a wordmark
             in 390px. A plain span has no such rule, so the utility applies.
@@ -111,7 +107,7 @@ export function Nav() {
             `.pill` is the only component class in globals.css that sets
             display, so this is the only place the clash can happen today.
           */}
-          <span className="hidden sm:inline-flex">
+          <span className="hidden md:inline-flex">
             <a href="#contact" className="pill pill-solid">
               Say hello
               <Arrow />

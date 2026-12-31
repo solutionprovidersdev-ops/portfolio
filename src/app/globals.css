@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 /* ───────────────────────────────────────────────────────────────────────────
    THREE COLOURS. Cream ground, near-black ink, acid lime accent.
 
@@ -19,8 +17,7 @@
    more would turn a two-value page into a striped one and the contrast would
    stop meaning anything.
    ─────────────────────────────────────────────────────────────────────────── */
-:root,
-[data-theme="light"] {
+:root {
   color-scheme: light;
   --paper: #f6e6d9;
   --paper-2: #fff4ec;
@@ -34,24 +31,6 @@
   --rule: #14160d;
   --rule-line: #9fcd7a;
   --danger: #a3301c;
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #14160d;
-  --paper-2: #1d2013;
-  --ink: #fff4ec;
-  --ink-2: #c3c7b6; /* 10.6:1 on --paper */
-  --ink-3: #a8ad99; /* 7.9:1 on --paper */
-  --accent: #d1e030;
-  --accent-deep: #d1e030;
-  --tint-2: #9eef80;
-  --tint-3: #fbd535;
-  --rule: #fff4ec;
-  /* A hairline wants presence, not legibility: ~2:1, matching how the green
-     rule sits on cream in the light theme rather than shouting on black. */
-  --rule-line: #3d552f;
-  --danger: #ff8d73;
 }
 
 @theme inline {
@@ -179,34 +158,6 @@ body {
   --rule-line: #3d552f;
   background: var(--paper);
   color: var(--ink);
-}
-
-/*
-  Surfaces painted with a tint are light in BOTH themes, so anything sitting on
-  one has to keep dark ink. Without this the work cards inherit the dark
-  theme's cream text onto a lime card: 1.35:1, i.e. invisible.
-*/
-.on-tint,
-.nav-link[aria-current] {
-  --ink: #14160d;
-  --ink-2: #4e5243;
-  --ink-3: #5a5e50;
-  --rule: #14160d;
-  color: var(--ink);
-}
-/*
-  Same pin for the hover-painted surfaces, but only where hover is real. On a
-  touch screen these selectors would latch on tap and stay lit.
-*/
-@media (hover: hover) and (pointer: fine) {
-  .row-flood:hover,
-  .tag:hover {
-    --ink: #14160d;
-    --ink-2: #4e5243;
-    --ink-3: #5a5e50;
-    --rule: #14160d;
-    color: var(--ink);
-  }
 }
 
 /* ── Pills ────────────────────────────────────────────────────────────────── */
@@ -426,7 +377,8 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  /* Tracks RUNS_PER_HALF in Ticker.tsx: 30s per run keeps the speed steady. */
+  animation: marquee 90s linear infinite;
 }
 /*
   Pause-on-hover is a pointer affordance. On a touch screen the hover state
@@ -499,26 +451,32 @@ body {
 
 /* ── Highlight block (manifesto) ──────────────────────────────────────────── */
 .hl {
-  display: inline;
-  padding: 0 0.12em;
+  /*
+     inline-block, so the slab is as tall as its line. As an inline box it took
+     the font's full ascent and descent, and each slab covered the line above.
+     The bottom padding balances the space Oswald leaves over its capitals.
+  */
+  display: inline-block;
+  padding: 0 0.12em 0.09em;
   color: #14160d;
-  /* Later lines paint over earlier ones, so the stack reads top-to-bottom. */
-  position: relative;
 }
 
 .dot-live {
   display: inline-block;
+  flex-shrink: 0;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 var(--accent);
-  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  /* currentColor, not the accent: lime disappears on the tinted cards. */
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: dot-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
-@keyframes ping {
+/* Not named "ping": Tailwind ships keyframes by that name and they would win. */
+@keyframes dot-ping {
   70%,
   100% {
-    box-shadow: 0 0 0 7px rgb(209 224 48 / 0);
+    box-shadow: 0 0 0 7px transparent;
   }
 }
 
